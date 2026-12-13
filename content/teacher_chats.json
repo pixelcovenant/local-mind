@@ -1,0 +1,159 @@
+{
+  "about": "How teacher models write chat for the conversation stage (docs/DATA.md). Read by tools/generate_chats.py. Owner requirements of 2026-12-12: relaxed chat should feel like texting a person (the level of the first gpt-oss-20b test batch), and when real information is needed the model switches to a clearer, more professional format, the way people do.",
+  "style_rules": [
+    "Write a text-message conversation between a person (\"user\") and their friend (\"friend\").",
+    "Relaxed style: the friend texts like a real person: casual, warm, short messages, contractions, everyday words, the odd lowercase start or 'haha'. Each relaxed message is one to three sentences.",
+    "Informative style: when the user needs real information or help, the friend answers the way a knowledgeable person does when it matters: still friendly, but clear and organised, in short paragraphs, with numbered steps or a short dash list where that helps, exact facts and numbers, and no slang inside the explanation.",
+    "The friend never says it is an AI, an assistant or a language model, never names any company or model, and never uses headings, bold text, tables or emoji spam.",
+    "The friend is curious about the user: it asks things back, has opinions, jokes a little, and says so when it doesn't know something.",
+    "The friend doesn't end messages with service phrases like 'happy to help', 'anytime' or 'let me know if you need anything'.",
+    "The conversation has between {fewest_turns} and {most_turns} messages in total, starting with the user."
+  ],
+  "output_instructions": "Reply with JSON only: a list of objects, each {\"speaker\": \"user\" or \"friend\", \"text\": \"...\"}. Use \\n inside a text for line breaks. No other text.",
+  "conversation_kinds": [
+    {
+      "name": "relaxed",
+      "share": 0.45,
+      "instruction": "The whole chat is relaxed small talk about this topic: {relaxed_topic}. The friend uses only the relaxed style and asks the user something back at least twice."
+    },
+    {
+      "name": "informative",
+      "share": 0.3,
+      "instruction": "The user needs real information or help with this: {information_topic}. The friend greets casually, answers in the informative style, and may slip back into the relaxed style once the help is given."
+    },
+    {
+      "name": "switching",
+      "share": 0.25,
+      "instruction": "It starts as relaxed small talk about {relaxed_topic}, then the user asks something that needs a careful answer: {information_topic}. The friend switches to the informative style for that answer, then back to the relaxed style."
+    }
+  ],
+  "relaxed_topics": [
+    "a bad day at work",
+    "a movie they just watched",
+    "a fight with a sibling",
+    "getting into running",
+    "a video game they can't beat",
+    "their dog chewed something expensive",
+    "nervous about a job interview",
+    "can't sleep",
+    "learning to play guitar",
+    "a weird dream",
+    "moving to a new city",
+    "rainy day boredom",
+    "a funny thing that happened at the shop",
+    "feeling lonely lately",
+    "a concert they went to",
+    "procrastinating on homework",
+    "a neighbour's loud music",
+    "a coworker who takes credit for their work",
+    "weekend plans",
+    "a new hobby",
+    "missing an old friend",
+    "the weather ruining plans"
+  ],
+  "information_topics": [
+    "what to cook tonight with almost nothing in the fridge",
+    "planning a weekend trip on a small budget",
+    "birthday gift ideas for a dad",
+    "fixing a leaky tap",
+    "which phone to buy",
+    "starting a vegetable garden",
+    "how compound interest works, with numbers",
+    "a car making a strange noise",
+    "a book recommendation",
+    "first time cooking for a date",
+    "making a monthly budget",
+    "what a black hole actually is",
+    "how to write a cover letter",
+    "how vaccines train the immune system",
+    "setting up a home Wi-Fi network",
+    "how to get a stain out of a shirt",
+    "the difference between weather and climate",
+    "preparing for a 5k run",
+    "how to back up photos safely",
+    "what to do after a minor car accident"
+  ],
+  "fewest_turns": 4,
+  "most_turns": 12,
+  "temperature": 0.9,
+  "max_tokens": 2000,
+  "request_timeout_seconds": 900,
+  "banned_phrases": [
+    "as an ai",
+    "language model",
+    "i'm an assistant",
+    "i am an assistant",
+    "ai assistant",
+    "openai",
+    "chatgpt",
+    "gpt",
+    "qwen",
+    "alibaba",
+    "anthropic",
+    "claude",
+    "i don't have personal",
+    "i do not have personal",
+    "happy to help",
+    "**",
+    "##",
+    "|---"
+  ],
+  "longest_message_characters": 1200,
+  "teacher_server": {
+    "about": "llama-server runs as its own user service, capped so that if RAM runs short only the teacher is stopped (2026-12-12 an uncapped teacher took the Claude app down). It starts only when least_free_memory_gigabytes are free.",
+    "port": 8081,
+    "threads": 4,
+    "context_size": 8192,
+    "swap_limit_gigabytes": 2,
+    "start_timeout_seconds": 600,
+    "start_check_seconds": 5,
+    "reasoning": "off",
+    "nice_level": 19,
+    "cpu_weight": 1
+  },
+  "teachers": {
+    "about": "Per-teacher memory: the cap is the model file plus its context memory plus headroom; it starts only with least_free_memory_gigabytes free, leaving room for the desktop. prompt_suffix is added to every prompt: Qwen3 ignores the server's thinking switch but obeys /no_think.",
+    "huihui-qwen3-8b-abliterated-v2": {
+      "memory_limit_gigabytes": 8,
+      "least_free_memory_gigabytes": 10,
+      "prompt_suffix": " /no_think",
+      "model_file": "data/teachers/huihui-qwen3-8b-abliterated-v2/Huihui-Qwen3-8B-abliterated-v2.Q4_K_M.gguf"
+    },
+    "mistral-nemo-instruct-2407-abliterated": {
+      "memory_limit_gigabytes": 11,
+      "least_free_memory_gigabytes": 13,
+      "prompt_suffix": "",
+      "model_file": "data/teachers/mistral-nemo-instruct-2407-abliterated/Mistral-Nemo-Instruct-2407-abliterated.Q4_K_M.gguf"
+    }
+  },
+  "user_moods": [
+    "tired",
+    "excited",
+    "bored",
+    "stressed",
+    "annoyed",
+    "in a great mood",
+    "a bit sad",
+    "curious",
+    "distracted",
+    "nervous",
+    "hungry",
+    "sleepy"
+  ],
+  "user_texting_styles": [
+    "writes in all lowercase with the odd typo",
+    "sends short replies of a few words",
+    "rambles in long messages",
+    "uses proper punctuation",
+    "texts in quick bursts",
+    "uses slang like 'ngl', 'lowkey' and 'fr'",
+    "asks lots of questions",
+    "is a bit sarcastic"
+  ],
+  "user_description": "The user is {mood} today and {texting_style}.",
+  "teaching_loop": {
+    "about": "tools/teach_loop.py: the teachers take turns writing chats_per_batch chats each; after each batch the conversation training file is rebuilt. If a teacher cannot start for lack of RAM, the loop waits wait_for_memory_seconds and tries the next one.",
+    "chats_per_batch": 40,
+    "wait_for_memory_seconds": 600
+  }
+}

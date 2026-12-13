@@ -1,0 +1,82 @@
+{
+  "about": "Settings for tools/data_feeder.py, which downloads permissive Hugging Face text datasets one parquet file at a time, mixes them into training chunks in data/feeder/chunks/, and deletes each download once it is extracted (owner request of 2026-12-13, docs/DATA.md). Shares are by bytes of prepared text. Dates: text crawled after ChatGPT's release (30 November 2022) is left out, because the owner's rule is no text written by GPT, Claude or Gemini and later web pages contain a growing share of it.",
+  "feeder_folder": "data/feeder",
+  "prepared_folder": "data/prepared",
+  "installed_training_file": "english_train.bin",
+  "validation_file": "mixed_validation.bin",
+  "training_service": "localmind-training",
+  "chunk_megabytes": 500,
+  "ready_chunks_kept": 1,
+  "disk_budget_gigabytes": 5.0,
+  "shuffle_seed": 20261213,
+  "minimum_available_memory_gigabytes": 4.0,
+  "memory_wait_seconds": 30,
+  "download": {
+    "hub_address": "https://huggingface.co",
+    "user_agent": "localmind-data-feeder/1.0",
+    "attempts": 5,
+    "seconds_between_attempts": 30,
+    "timeout_seconds": 60,
+    "block_bytes": 8388608
+  },
+  "sources": [
+    {
+      "name": "fineweb_edu",
+      "share": 0.65,
+      "validation_megabytes": 2.0,
+      "datasets": [
+        {
+          "name": "HuggingFaceFW/fineweb-edu",
+          "folder": "sample/10BT",
+          "file_prefix": "sample/10BT/",
+          "validation_files": 1,
+          "format": "text",
+          "text_column": "text",
+          "date_column": "dump",
+          "latest_date_kept": "CC-MAIN-2022-49"
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "share": 0.25,
+      "validation_megabytes": 2.0,
+      "datasets": [
+        {
+          "name": "codeparrot/github-code-clean",
+          "folder": "data",
+          "file_prefix": "data/train-",
+          "validation_files": 1,
+          "format": "code",
+          "licences_kept": ["mit", "apache-2.0", "bsd-2-clause", "bsd-3-clause"],
+          "header_template": "{language} file {path} from {repository}\n"
+        }
+      ]
+    },
+    {
+      "name": "maths",
+      "share": 0.10,
+      "validation_megabytes": 2.0,
+      "datasets": [
+        {
+          "name": "openai/gsm8k",
+          "folder": "main",
+          "file_prefix": "main/train-",
+          "validation_files": 0,
+          "format": "question_answer",
+          "template": "Question: {question}\n\nWorked answer:\n{working}\n\nThe answer is {final_answer}."
+        },
+        {
+          "name": "open-web-math/open-web-math",
+          "folder": "data",
+          "file_prefix": "data/train-",
+          "validation_files": 1,
+          "format": "text",
+          "text_column": "text",
+          "date_column": "date",
+          "latest_date_kept": "2022-11-30 23:59:59"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "about": "Rented graphics cards on Vast.ai (owner chose Vast.ai on 2026-12-13). The owner's spending limits: tools/cloud.py never rents an offer above most_dollars_per_hour, never runs longer than most_hours per run, and refuses to start when the account balance is below least_balance_dollars. Every machine is destroyed at the end of a run.",
+  "api_base": "https://console.vast.ai",
+  "api_key_file": "~/.config/localmind/vast_api_key",
+  "ssh_key_file": "~/.ssh/localmind_vast",
+  "limits": {
+    "most_dollars_per_hour": 0.6,
+    "most_hours": 4,
+    "least_balance_dollars": 1.0
+  },
+  "offer_search": {
+    "gpu_names": ["RTX 4090"],
+    "least_reliability": 0.98,
+    "least_disk_gigabytes": 80,
+    "least_download_megabits": 500,
+    "verified_only": true,
+    "offers_to_show": 8
+  },
+  "machine": {
+    "image": "nvidia/cuda:12.6.3-cudnn-devel-ubuntu24.04",
+    "disk_gigabytes": 80,
+    "label": "localmind-training",
+    "start_timeout_seconds": 900,
+    "status_check_seconds": 10
+  },
+  "request_timeout_seconds": 60
+}
